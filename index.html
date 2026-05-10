@@ -1,0 +1,101 @@
+
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      position: relative;
+      z-index: 0;
+    }
+
+    .card-header {
+      position: relative;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      min-height: 720px;
+      min-height: 760px;
+      padding: 12px 14px 32px;
+      z-index: 0;
+      isolation: isolate;
+    }
+
+    .bouquet {
+      position: relative;
+      height: min(76vw, 710px);
+      min-height: 610px;
+      height: min(80vw, 750px);
+      min-height: 650px;
+      overflow: visible;
+      z-index: 0;
+    }
+
+    .bouquet:before {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      width: min(830px, 86vw);
+      height: min(540px, 58vw);
+      min-height: 390px;
+      width: min(1000px, 94vw);
+      height: min(650px, 64vw);
+      min-height: 460px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      width: min(715px, 74vw);
+      height: min(420px, 45vw);
+      min-height: 300px;
+      width: min(870px, 82vw);
+      height: min(515px, 51vw);
+      min-height: 360px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+    .detail-view {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.82), transparent 24rem),
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.96), transparent 24rem),
+        linear-gradient(150deg, #fff8ef 0%, #f7d9df 48%, #cfe6d5 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .detail-panel {
+      width: min(780px, 100%);
+      min-height: min(650px, calc(100vh - 48px));
+      width: min(880px, 100%);
+      min-height: min(720px, calc(100vh - 48px));
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 20px;
+    }
+
+    .big-flower {
+      width: min(390px, 78vw);
+      width: min(430px, 78vw);
+      aspect-ratio: 1;
+      filter: drop-shadow(0 26px 24px rgba(67, 45, 58, 0.2));
+      overflow: visible;
+      position: absolute;
+      left: 50%;
+      top: calc(55% - min(270px, 29vw));
+      width: min(860px, 88vw);
+      height: min(560px, 60vw);
+      min-height: 410px;
+      width: min(1030px, 96vw);
+      height: min(670px, 66vw);
+      min-height: 470px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background:
+
+  <script>
+    const flowers = [
