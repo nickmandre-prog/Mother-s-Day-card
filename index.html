@@ -1,4 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Mother's Day</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2e2430;
+      --muted: #6c5964;
+      --paper: #fffaf3;
+      --rose: #b43d5a;
+      --leaf: #3d6b4f;
+      --sky: #d8edf0;
+      --sun: #f8cf76;
+      --shadow: rgba(67, 45, 58, 0.16);
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(248, 207, 118, 0.55), transparent 23rem),
+        linear-gradient(180deg, #f9efe5 0%, #fdf8ef 48%, #ddeedc 100%);
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
       min-height: 100vh;
       display: grid;
       grid-template-rows: auto 1fr;
@@ -7,10 +49,33 @@
     }
 
     .card-header {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 4px;
+      text-align: center;
+    }
+
+    .card-header h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 7vw, 5.5rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+      color: #7b2742;
+      text-wrap: balance;
+    }
+
+    .card-header p {
+      width: min(680px, 100%);
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      line-height: 1.45;
+    }
+
+    .bouquet-view {
       position: relative;
       width: min(1180px, 100%);
       margin: 0 auto;
-      min-height: 720px;
       min-height: 760px;
       padding: 12px 14px 32px;
       z-index: 0;
@@ -19,8 +84,6 @@
 
     .bouquet {
       position: relative;
-      height: min(76vw, 710px);
-      min-height: 610px;
       height: min(80vw, 750px);
       min-height: 650px;
       overflow: visible;
@@ -28,74 +91,747 @@
     }
 
     .bouquet:before {
+      content: "";
       position: absolute;
       left: 50%;
       top: 55%;
-      width: min(830px, 86vw);
-      height: min(540px, 58vw);
-      min-height: 390px;
       width: min(1000px, 94vw);
       height: min(650px, 64vw);
       min-height: 460px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background:
+        radial-gradient(ellipse at 34% 25%, rgba(255,255,255,0.72), transparent 16%),
+        radial-gradient(ellipse at 50% 42%, rgba(84, 124, 118, 0.18), transparent 48%),
+        linear-gradient(145deg, rgba(191, 228, 220, 0.88), rgba(96, 156, 160, 0.54));
+      border: 4px solid rgba(82, 127, 132, 0.22);
+      box-shadow:
+        inset 0 16px 46px rgba(255,255,255,0.66),
+        inset 0 -24px 54px rgba(55, 99, 93, 0.22),
+        0 38px 70px rgba(57, 80, 67, 0.18);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bouquet:after {
+      content: "";
       position: absolute;
       left: 50%;
       top: 55%;
-      width: min(715px, 74vw);
-      height: min(420px, 45vw);
-      min-height: 300px;
       width: min(870px, 82vw);
       height: min(515px, 51vw);
       min-height: 360px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background:
+        radial-gradient(ellipse at 50% 50%, rgba(31, 70, 48, 0.26), transparent 58%),
+        radial-gradient(ellipse at 50% 52%, rgba(249, 248, 236, 0.44), rgba(180, 218, 202, 0.52) 58%, rgba(87, 139, 134, 0.46) 100%);
+      border: 18px solid rgba(221, 246, 238, 0.72);
+      box-shadow:
+        inset 0 18px 34px rgba(45, 83, 75, 0.24),
+        0 12px 28px rgba(255,255,255,0.48);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flower-button {
+      --x: 50%;
+      --y: 50%;
+      --s: 1;
+      --delay: 0s;
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: calc(118px * var(--s));
+      height: calc(118px * var(--s));
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      filter: drop-shadow(0 21px 15px var(--shadow));
+      animation: drift 4.8s ease-in-out infinite;
+      animation-delay: var(--delay);
+      -webkit-tap-highlight-color: transparent;
+      z-index: 3;
+    }
+
+    .flower-button:focus-visible {
+      outline: 3px solid #7b2742;
+      outline-offset: 8px;
+      border-radius: 999px;
+    }
+
+    .flower-button:hover .flower-head {
+      transform: translate(-50%, -50%) translateY(-6px) rotate(var(--tilt)) scale(1.05);
+    }
+
+    .stem {
+      position: absolute;
+      left: 50%;
+      bottom: 16%;
+      width: calc(5px * var(--s));
+      height: calc(72px * var(--s));
+      border-radius: 999px;
+      background: linear-gradient(90deg, #193724 0%, #3d7a51 42%, #87ba77 58%, #28563a 100%);
+      box-shadow: inset 2px 0 4px rgba(255, 255, 255, 0.28), inset -2px 0 5px rgba(13, 44, 26, 0.42);
+      transform: translateX(-50%) rotate(var(--stem-tilt));
+      transform-origin: bottom;
+      opacity: 0.36;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: calc(36px * var(--s));
+      width: calc(38px * var(--s));
+      height: calc(20px * var(--s));
+      background:
+        radial-gradient(circle at 72% 35%, rgba(255,255,255,0.45), transparent 22%),
+        linear-gradient(135deg, #83bf70 0%, #4f8d61 46%, #245d3b 100%);
+      border-radius: 100% 0 100% 0;
+      box-shadow: inset 1px 1px 2px rgba(255,255,255,0.4), inset -2px -2px 4px rgba(19,64,39,0.34);
+      transform-origin: right center;
+    }
+
+    .leaf.left {
+      left: calc(22px * var(--s));
+      transform: rotate(-32deg);
+    }
+
+    .leaf.right {
+      right: calc(22px * var(--s));
+      transform: scaleX(-1) rotate(-26deg);
+    }
+
+    .flower-head {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(112px * var(--s));
+      height: calc(112px * var(--s));
+      transform: translate(-50%, -50%) rotate(var(--tilt));
+      transform-origin: 50% 50%;
+      transition: transform 240ms ease;
+      perspective: 500px;
+      z-index: 2;
+    }
+
+    .flower-head svg {
+      overflow: visible;
+    }
+
     .detail-view {
       position: fixed;
       inset: 0;
-      z-index: 20;
       z-index: 9999;
       display: grid;
       place-items: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.82), transparent 24rem),
         radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.96), transparent 24rem),
         linear-gradient(150deg, #fff8ef 0%, #f7d9df 48%, #cfe6d5 100%);
       opacity: 0;
       pointer-events: none;
+      transform: scale(1.02);
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+
+    .detail-view.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
     }
 
     .detail-panel {
-      width: min(780px, 100%);
-      min-height: min(650px, calc(100vh - 48px));
       width: min(880px, 100%);
       min-height: min(720px, calc(100vh - 48px));
       display: grid;
       grid-template-rows: auto 1fr;
       gap: 20px;
+      padding: clamp(16px, 3vw, 30px);
+    }
+
+    .back-button {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(123, 39, 66, 0.2);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: #7b2742;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 28px rgba(67, 45, 58, 0.12);
+      cursor: pointer;
+    }
+
+    .back-button:focus-visible {
+      outline: 3px solid #7b2742;
+      outline-offset: 4px;
+    }
+
+    .note-stage {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: clamp(18px, 4vw, 36px);
+      text-align: center;
     }
 
     .big-flower {
-      width: min(390px, 78vw);
       width: min(430px, 78vw);
       aspect-ratio: 1;
       filter: drop-shadow(0 26px 24px rgba(67, 45, 58, 0.2));
       overflow: visible;
+    }
+
+    .detail-view.is-open .big-petal {
+      animation: openPetal 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 34ms);
+      transform-origin: 100px 100px;
+    }
+
+    .note-copy {
+      width: min(620px, 100%);
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid rgba(123, 39, 66, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 252, 246, 0.78);
+      box-shadow: 0 22px 54px rgba(67, 45, 58, 0.13);
+      backdrop-filter: blur(12px);
+    }
+
+    .note-copy h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      color: #7b2742;
+      letter-spacing: 0;
+    }
+
+    .note-copy p {
+      margin: 0;
+      font-size: clamp(1.3rem, 5vw, 2.3rem);
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .vase {
       position: absolute;
       left: 50%;
       top: calc(55% - min(270px, 29vw));
-      width: min(860px, 88vw);
-      height: min(560px, 60vw);
-      min-height: 410px;
       width: min(1030px, 96vw);
       height: min(670px, 66vw);
       min-height: 470px;
       transform: translateX(-50%);
       border-radius: 50%;
       background:
+        radial-gradient(ellipse at 30% 22%, rgba(255,255,255,0.76), transparent 16%),
+        radial-gradient(ellipse at 50% 48%, rgba(255,255,255,0.16), transparent 38%),
+        linear-gradient(145deg, rgba(91, 157, 164, 0.6), rgba(215, 242, 230, 0.74));
+      border: 2px solid rgba(64, 105, 111, 0.18);
+      box-shadow: inset 0 0 42px rgba(255, 255, 255, 0.62), 0 32px 52px rgba(64, 87, 72, 0.16);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .vase:before {
+      content: "";
+      position: absolute;
+      inset: 11% 8%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(40, 81, 63, 0.18), rgba(247, 255, 249, 0.38) 58%, rgba(93, 150, 145, 0.26));
+      border: 20px solid rgba(234, 255, 248, 0.66);
+      box-shadow: inset 0 18px 36px rgba(55, 99, 93, 0.2);
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 0 -5px;
+      }
+    }
+
+    @keyframes openPetal {
+      from {
+        transform: rotate(var(--angle)) translateY(-22px) scale(0.2, 0.65);
+        opacity: 0;
+      }
+      to {
+        transform: rotate(var(--angle)) translateY(var(--open-distance, -82px)) scale(var(--open-scale, 1));
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .card-header {
+        padding-top: 24px;
+      }
+
+      .bouquet-view {
+        min-height: 650px;
+        padding-inline: 8px;
+      }
+
+      .bouquet {
+        min-height: 620px;
+        height: 690px;
+      }
+
+      .flower-button {
+        width: calc(88px * var(--s));
+        height: calc(88px * var(--s));
+      }
+
+      .flower-head {
+        width: calc(86px * var(--s));
+        height: calc(86px * var(--s));
+      }
+
+      .vase {
+        width: min(560px, 92vw);
+        height: min(520px, 86vw);
+        min-height: 430px;
+        top: 118px;
+      }
+
+      .detail-view {
+        padding: 14px;
+      }
+
+      .detail-panel {
+        min-height: calc(100vh - 28px);
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="card-header">
+      <h1>Happy Mother's Day</h1>
+      <p>A bouquet of tiny thank-yous, one for every way you have helped me grow.</p>
+    </header>
+
+    <section class="bouquet-view" aria-label="A bouquet of twenty-two Mother's Day messages">
+      <div class="bouquet" id="bouquet"></div>
+      <div class="vase" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <section class="detail-view" id="detailView" aria-hidden="true">
+    <div class="detail-panel">
+      <button class="back-button" id="backButton" type="button" aria-label="Back to bouquet">
+        <span aria-hidden="true">‚Üê</span>
+        <span>Back to bouquet</span>
+      </button>
+      <div class="note-stage">
+        <svg class="big-flower" id="bigFlower" viewBox="0 0 200 200" role="img" aria-label="An opened flower"></svg>
+        <div class="note-copy">
+          <h2 id="noteTitle">For Mom</h2>
+          <p id="noteText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script>
     const flowers = [
+      { flowerName: "Rose", title: "Thank you", message: "Like this rose, thank you for loving me in a way that always feels steady.", colors: ["#c91f46", "#ffb1c2", "#6f142c"], petals: 18, layers: 5, shape: "rose", center: "hidden", x: 28, y: 36, s: 0.95 },
+      { flowerName: "Sunflower", title: "Peters Township", message: "This sunflower is for helping me graduate from Peters Township High School.", colors: ["#f6b51d", "#ffe58a", "#6c4616"], petals: 28, layers: 4, shape: "sunflower", center: "disk", x: 47, y: 25, s: 0.9 },
+      { flowerName: "Crimson Peony", title: "Alabama", message: "This crimson peony is for helping me graduate from the University of Alabama.", colors: ["#9f102c", "#ffd0dc", "#5b0718"], petals: 26, layers: 6, shape: "peony", center: "tuft", x: 56, y: 45, s: 1.05 },
+      { flowerName: "Tulip", title: "Home", message: "This tulip is for every meal you cooked with care, even on the busy days.", colors: ["#f05f3b", "#ffc09a", "#8d2b1e"], petals: 12, layers: 4, shape: "tulip", center: "hidden", x: 39, y: 50, s: 0.92 },
+      { flowerName: "Blue Hydrangea", title: "Everyday help", message: "This hydrangea is for all the laundry, folding, sorting, and quiet help.", colors: ["#6fa8dc", "#d8efff", "#2f5e8c"], petals: 30, layers: 5, shape: "hydrangea", center: "tiny", x: 69, y: 31, s: 0.9 },
+      { flowerName: "Lavender Orchid", title: "Unseen things", message: "This orchid is for all the things you do for me that I do not even realize.", colors: ["#9c6ade", "#eadcff", "#523473"], petals: 10, layers: 4, shape: "orchid", center: "throat", x: 20, y: 50, s: 0.98 },
+      { flowerName: "Carnation", title: "Patience", message: "This carnation is for your patience when I needed more time to learn.", colors: ["#f47fa4", "#ffd7e5", "#8a2f50"], petals: 32, layers: 6, shape: "ruffle", center: "tuft", x: 76, y: 49, s: 0.92 },
+      { flowerName: "Daffodil", title: "Belief", message: "This daffodil is for believing in me before I fully believed in myself.", colors: ["#f7c948", "#fff1a8", "#a66a14"], petals: 16, layers: 4, shape: "daffodil", center: "trumpet", x: 30, y: 66, s: 0.96 },
+      { flowerName: "Gardenia", title: "Encouragement", message: "This gardenia is for cheering me on through every chapter.", colors: ["#f7fff0", "#d7f7c8", "#426b35"], petals: 22, layers: 5, shape: "gardenia", center: "hidden", x: 51, y: 62, s: 0.96 },
+      { flowerName: "Iris", title: "Comfort", message: "This iris is for making hard days feel lighter.", colors: ["#5967d8", "#d9ddff", "#2d347d"], petals: 12, layers: 4, shape: "iris", center: "stripe", x: 62, y: 68, s: 0.94 },
+      { flowerName: "Tiger Lily", title: "Guidance", message: "This tiger lily is for guiding me without ever giving up on me.", colors: ["#e86f2c", "#ffd2a1", "#7a3319"], petals: 12, layers: 4, shape: "lily", center: "stamen", x: 84, y: 61, s: 0.88 },
+      { flowerName: "Anemone", title: "Listening", message: "This anemone is for listening to me, even when I did not say it perfectly.", colors: ["#c95eaa", "#ffd6f4", "#222233"], petals: 18, layers: 4, shape: "anemone", center: "disk", x: 19, y: 34, s: 0.82 },
+      { flowerName: "Camellia", title: "Small things", message: "This camellia is for the small things that added up to a beautiful life.", colors: ["#f06f86", "#ffe0e6", "#8a2d43"], petals: 24, layers: 6, shape: "camellia", center: "hidden", x: 18, y: 69, s: 0.86 },
+      { flowerName: "Dahlia", title: "Strength", message: "This dahlia is for being strong for me in more ways than I can count.", colors: ["#ef476f", "#ffd0dc", "#84263d"], petals: 36, layers: 6, shape: "dahlia", center: "tiny", x: 39, y: 79, s: 0.95 },
+      { flowerName: "Magnolia", title: "Opportunity", message: "This magnolia is for giving me opportunities and helping me make the most of them.", colors: ["#fff5e4", "#f7c7b5", "#7e4a3b"], petals: 14, layers: 4, shape: "magnolia", center: "cone", x: 71, y: 79, s: 0.87 },
+      { flowerName: "Purple Ranunculus", title: "Advice", message: "This ranunculus is for the advice I understand better with time.", colors: ["#8f5bbd", "#ead8ff", "#4d2a70"], petals: 34, layers: 7, shape: "ranunculus", center: "hidden", x: 50, y: 47, s: 0.92 },
+      { flowerName: "Zinnia", title: "Care", message: "This zinnia is for caring about the details of my life.", colors: ["#ff6b6b", "#ffe0e0", "#803232"], petals: 26, layers: 5, shape: "zinnia", center: "disk", x: 88, y: 42, s: 0.86 },
+      { flowerName: "Poppy", title: "Sacrifice", message: "This poppy is for the sacrifices you made so I could keep moving forward.", colors: ["#f05a28", "#ffc4a6", "#261a17"], petals: 12, layers: 4, shape: "poppy", center: "disk", x: 57, y: 84, s: 0.92 },
+      { flowerName: "Cosmos", title: "Joy", message: "This cosmos is for making ordinary days feel warm and full.", colors: ["#ffd166", "#fff2bd", "#8a6418"], petals: 16, layers: 4, shape: "cosmos", center: "disk", x: 78, y: 26, s: 0.84 },
+      { flowerName: "Forget-Me-Not", title: "Support", message: "This forget-me-not is for showing up for me again and again.", colors: ["#4d96ff", "#d8eaff", "#234d88"], petals: 14, layers: 4, shape: "forget", center: "tiny", x: 29, y: 23, s: 0.82 },
+      { flowerName: "Hibiscus", title: "Grace", message: "This hibiscus is for forgiving, teaching, and loving me through it all.", colors: ["#ff6f91", "#ffe2ea", "#8a2943"], petals: 10, layers: 4, shape: "hibiscus", center: "stamen", x: 12, y: 51, s: 0.86 },
+      { flowerName: "Chrysanthemum", title: "Forever", message: "This chrysanthemum is for being my mom. I love you more than I can say.", colors: ["#c1121f", "#ffe5ec", "#780000"], petals: 40, layers: 7, shape: "chrysanthemum", center: "tiny", x: 64, y: 55, s: 0.94 }
+    ];
+
+    const bouquet = document.getElementById("bouquet");
+    const detailView = document.getElementById("detailView");
+    const bigFlower = document.getElementById("bigFlower");
+    const noteTitle = document.getElementById("noteTitle");
+    const noteText = document.getElementById("noteText");
+    const backButton = document.getElementById("backButton");
+    let lastFlowerButton = null;
+
+    function petalPath(shape) {
+      const paths = {
+        rose: "M100 101 C82 84 82 51 95 21 C99 12 104 13 108 22 C122 55 118 84 100 101Z",
+        sunflower: "M100 102 C83 75 85 41 96 15 C99 8 103 8 106 15 C118 41 118 75 100 102Z",
+        peony: "M100 102 C73 86 72 48 91 19 C98 9 105 10 110 21 C128 54 124 87 100 102Z",
+        tulip: "M100 104 C75 77 78 35 94 18 C99 12 102 12 106 18 C122 35 125 77 100 104Z",
+        hydrangea: "M100 100 C84 86 76 66 86 50 C94 37 105 37 114 50 C124 66 116 86 100 100Z",
+        orchid: "M100 104 C68 83 71 45 96 23 C103 17 111 23 110 34 C130 31 142 45 132 62 C124 77 111 87 100 104Z",
+        ruffle: "M100 104 C74 91 78 62 84 44 C90 25 82 20 96 14 C108 9 117 24 112 42 C128 57 124 91 100 104Z",
+        daffodil: "M100 102 C76 78 79 43 96 18 C100 11 105 11 109 18 C124 43 124 78 100 102Z",
+        gardenia: "M100 104 C76 85 78 50 94 21 C99 12 105 13 110 23 C127 53 123 86 100 104Z",
+        iris: "M100 106 C73 77 80 39 95 17 C101 8 107 14 109 26 C126 40 129 74 100 106Z",
+        lily: "M100 106 C70 78 78 40 95 15 C101 6 107 11 109 23 C126 50 127 82 100 106Z",
+        anemone: "M100 102 C78 82 79 45 96 17 C100 10 105 10 109 17 C125 45 124 82 100 102Z",
+        camellia: "M100 104 C76 88 77 52 94 22 C100 12 106 13 111 23 C126 55 123 88 100 104Z",
+        dahlia: "M100 105 C86 86 88 44 97 13 C100 5 105 5 108 13 C118 44 116 86 100 105Z",
+        magnolia: "M100 106 C69 83 74 43 94 17 C101 7 108 10 112 22 C128 52 124 86 100 106Z",
+        ranunculus: "M100 102 C80 89 80 56 92 25 C98 11 106 11 112 25 C124 56 120 89 100 102Z",
+        zinnia: "M100 103 C82 81 83 45 96 16 C100 8 104 8 108 16 C121 45 118 81 100 103Z",
+        poppy: "M100 105 C66 89 66 48 91 25 C101 16 109 20 112 34 C136 40 133 82 100 105Z",
+        cosmos: "M100 103 C78 80 82 43 96 16 C100 8 105 8 109 16 C123 43 122 80 100 103Z",
+        forget: "M100 100 C82 87 80 60 92 44 C98 35 106 35 112 44 C124 60 118 87 100 100Z",
+        hibiscus: "M100 106 C67 79 75 38 94 17 C101 9 109 16 110 30 C131 43 130 80 100 106Z",
+        chrysanthemum: "M100 106 C88 87 90 42 97 12 C100 3 104 3 107 12 C115 42 112 87 100 106Z"
+      };
+      return paths[shape] || paths.peony;
+    }
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      return el;
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const full = clean.length === 3 ? clean.split("").map((char) => char + char).join("") : clean;
+      return {
+        r: parseInt(full.slice(0, 2), 16),
+        g: parseInt(full.slice(2, 4), 16),
+        b: parseInt(full.slice(4, 6), 16)
+      };
+    }
+
+    function mixColor(hex, target, amount) {
+      const from = hexToRgb(hex);
+      const to = hexToRgb(target);
+      const mix = (a, b) => Math.round(a + (b - a) * amount);
+      return `rgb(${mix(from.r, to.r)}, ${mix(from.g, to.g)}, ${mix(from.b, to.b)})`;
+    }
+
+    function addGradient(defs, id, flower, alternate) {
+      const base = alternate ? flower.colors[1] : flower.colors[0];
+      const deep = mixColor(flower.colors[2], "#000000", 0.18);
+      const gradient = svgEl("radialGradient", {
+        id,
+        cx: "39%",
+        cy: "22%",
+        r: "82%",
+        fx: "28%",
+        fy: "12%"
+      });
+      [
+        ["0%", mixColor(base, "#ffffff", 0.88)],
+        ["18%", mixColor(base, "#ffffff", 0.48)],
+        ["58%", base],
+        ["82%", mixColor(base, flower.colors[2], 0.32)],
+        ["100%", deep]
+      ].forEach(([offset, color]) => {
+        gradient.appendChild(svgEl("stop", { offset, "stop-color": color }));
+      });
+      defs.appendChild(gradient);
+    }
+
+    function addFlowerDefs(svg, flower, id) {
+      const defs = svgEl("defs");
+      addGradient(defs, `${id}-petal-a`, flower, false);
+      addGradient(defs, `${id}-petal-b`, flower, true);
+
+      const texture = svgEl("filter", {
+        id: `${id}-texture`,
+        x: "-25%",
+        y: "-25%",
+        width: "150%",
+        height: "150%"
+      });
+      texture.appendChild(svgEl("feTurbulence", {
+        type: "fractalNoise",
+        baseFrequency: "0.95",
+        numOctaves: "3",
+        seed: String(id.length * 11)
+      }));
+      texture.appendChild(svgEl("feColorMatrix", {
+        type: "matrix",
+        values: "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .18 0"
+      }));
+      texture.appendChild(svgEl("feBlend", { in: "SourceGraphic", mode: "soft-light" }));
+      defs.appendChild(texture);
+
+      const centerGradient = svgEl("radialGradient", {
+        id: `${id}-center`,
+        cx: "35%",
+        cy: "28%",
+        r: "72%"
+      });
+      [
+        ["0%", "#fff6be"],
+        ["34%", mixColor(flower.colors[2], "#ffffff", 0.22)],
+        ["100%", mixColor(flower.colors[2], "#000000", 0.28)]
+      ].forEach(([offset, color]) => {
+        centerGradient.appendChild(svgEl("stop", { offset, "stop-color": color }));
+      });
+      defs.appendChild(centerGradient);
+
+      const petalShadow = svgEl("filter", {
+        id: `${id}-soft-shadow`,
+        x: "-55%",
+        y: "-55%",
+        width: "210%",
+        height: "210%"
+      });
+      petalShadow.appendChild(svgEl("feDropShadow", {
+        dx: "0",
+        dy: "5",
+        stdDeviation: "3.6",
+        "flood-color": "#4d2230",
+        "flood-opacity": "0.36"
+      }));
+      defs.appendChild(petalShadow);
+
+      svg.appendChild(defs);
+    }
+
+    function organicOffset(index, layer) {
+      const raw = Math.sin((index + 1) * 12.9898 + layer * 78.233) * 43758.5453;
+      return raw - Math.floor(raw);
+    }
+
+    function drawCenter(svg, flower, id, large) {
+      if (flower.center === "hidden") return;
+
+      const centerRadius = large ? 27 : 22;
+      const center = svgEl("circle", {
+        cx: "100",
+        cy: "100",
+        r: centerRadius,
+        fill: `url(#${id}-center)`,
+        stroke: "rgba(255,255,255,0.72)",
+        "stroke-width": large ? "4.5" : "3.5",
+        filter: `url(#${id}-soft-shadow)`
+      });
+      svg.appendChild(center);
+
+      if (flower.center === "trumpet") {
+        svg.appendChild(svgEl("ellipse", {
+          cx: "100",
+          cy: "100",
+          rx: large ? "24" : "19",
+          ry: large ? "30" : "24",
+          fill: `url(#${id}-petal-a)`,
+          stroke: "rgba(90,55,16,0.28)",
+          "stroke-width": "2",
+          filter: `url(#${id}-soft-shadow)`
+        }));
+      }
+
+      if (flower.center === "stamen" || flower.center === "stripe") {
+        for (let i = 0; i < 6; i += 1) {
+          svg.appendChild(svgEl("path", {
+            d: `M100 102 C${96 + i * 2} 80 ${99 + i} 65 ${100 + i * 1.6} 48`,
+            fill: "none",
+            stroke: mixColor(flower.colors[2], "#fff2a0", 0.44),
+            "stroke-width": large ? "2.3" : "1.6",
+            "stroke-linecap": "round",
+            transform: `rotate(${(-55 + i * 22) / 8} 100 100)`
+          }));
+          svg.appendChild(svgEl("circle", {
+            cx: String(100 + Math.sin(i) * 13),
+            cy: String(48 + Math.cos(i) * 4),
+            r: large ? "2.8" : "2",
+            fill: "#5a3320"
+          }));
+        }
+      }
+
+      const dots = flower.center === "disk" ? 34 : flower.center === "tuft" ? 24 : 14;
+      for (let i = 0; i < dots; i += 1) {
+        const angle = (Math.PI * 2 * i) / dots;
+        const ring = i % 3;
+        const radius = (large ? 8 : 6) + ring * (large ? 4.2 : 3.2);
+        svg.appendChild(svgEl("circle", {
+          cx: (100 + Math.cos(angle) * radius).toFixed(2),
+          cy: (100 + Math.sin(angle) * radius).toFixed(2),
+          r: large ? "2.25" : "1.6",
+          fill: i % 2 ? "rgba(255,236,137,0.92)" : "rgba(72,42,24,0.68)"
+        }));
+      }
+    }
+
+    function makeFlowerSvg(flower, large = false) {
+      const svg = svgEl("svg");
+      svg.setAttribute("viewBox", "0 0 200 200");
+      svg.setAttribute("aria-hidden", "true");
+      const id = `${flower.flowerName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${large ? "large" : "small"}`;
+      addFlowerDefs(svg, flower, id);
+
+      const petal = petalPath(flower.shape);
+      const layers = (flower.layers || 4) + 1;
+      for (let layer = 0; layer < layers; layer += 1) {
+        const layerPetals = Math.max(7, Math.round(flower.petals * (1 - layer * 0.06)) + layer * 2);
+        const radius = (large ? -66 : -54) + layer * (large ? 8.8 : 7);
+        const scale = (large ? 1.1 : 0.9) - layer * 0.065;
+        const rotationOffset = (layer * 360) / (layerPetals * 2);
+        for (let i = 0; i < layerPetals; i += 1) {
+          const wobble = organicOffset(i, layer) * 7 - 3.5;
+          const angle = (360 / layerPetals) * i + rotationOffset + wobble;
+          const petalGroup = svgEl("g");
+          petalGroup.style.setProperty("--angle", `${angle}deg`);
+          petalGroup.style.setProperty("--i", i + layer * 6);
+          petalGroup.style.setProperty("--open-distance", `${large ? -92 - layer * 9 : -82}px`);
+          petalGroup.style.setProperty("--open-scale", String(Math.max(0.78, scale)));
+          petalGroup.setAttribute("transform", `rotate(${angle} 100 100) translate(0 ${radius}) scale(${scale}) rotate(${wobble * 0.9} 100 100)`);
+          if (large) petalGroup.classList.add("big-petal");
+
+          const path = svgEl("path", {
+            d: petal,
+            fill: `url(#${id}-petal-${(i + layer) % 2 ? "b" : "a"})`,
+            stroke: "rgba(72, 28, 42, 0.22)",
+            "stroke-width": large ? "1.05" : "0.82",
+            filter: `url(#${id}-soft-shadow)`
+          });
+          petalGroup.appendChild(path);
+
+          petalGroup.appendChild(svgEl("path", {
+            d: petal,
+            fill: "rgba(255,255,255,0.08)",
+            filter: `url(#${id}-texture)`
+          }));
+
+          [
+            ["M100 96 C99 76 99 50 100 20", "rgba(255,255,255,0.36)", large ? "1.8" : "1.15"],
+            ["M98 83 C91 66 91 47 96 29", "rgba(71,28,41,0.16)", large ? "1.1" : "0.75"],
+            ["M102 83 C110 66 109 47 104 29", "rgba(255,255,255,0.22)", large ? "1.05" : "0.7"],
+            ["M95 90 C84 72 84 50 92 28", "rgba(45,18,30,0.1)", large ? "0.85" : "0.55"],
+            ["M105 90 C117 72 116 50 108 28", "rgba(255,255,255,0.18)", large ? "0.85" : "0.55"]
+          ].forEach(([d, stroke, width]) => {
+            petalGroup.appendChild(svgEl("path", {
+              d,
+              fill: "none",
+              stroke,
+              "stroke-width": width,
+              "stroke-linecap": "round"
+            }));
+          });
+
+          petalGroup.appendChild(svgEl("ellipse", {
+            cx: "94",
+            cy: "43",
+            rx: large ? "5.3" : "3.8",
+            ry: large ? "16" : "10",
+            fill: "rgba(255,255,255,0.24)",
+            transform: "rotate(12 94 43)"
+          }));
+
+          svg.appendChild(petalGroup);
+        }
+      }
+
+      if (flower.center === "hidden") {
+        for (let i = 0; i < 18; i += 1) {
+          const angle = i * 20;
+          const curl = svgEl("path", {
+            d: "M100 103 C91 95 91 80 100 68 C109 80 109 95 100 103Z",
+            fill: `url(#${id}-petal-${i % 2 ? "b" : "a"})`,
+            stroke: "rgba(72,28,42,0.18)",
+            "stroke-width": large ? "0.9" : "0.65",
+            filter: `url(#${id}-soft-shadow)`,
+            transform: `rotate(${angle} 100 100) translate(0 ${large ? -15 : -11}) scale(${large ? 0.78 : 0.58})`
+          });
+          svg.appendChild(curl);
+        }
+      }
+
+      const cup = svgEl("circle", {
+        cx: "100",
+        cy: "103",
+        r: large ? "33" : "27",
+        fill: "rgba(52, 87, 44, 0.23)"
+      });
+      svg.appendChild(cup);
+
+      drawCenter(svg, flower, id, large);
+
+      const highlight = svgEl("ellipse", {
+        cx: "91",
+        cy: "90",
+        rx: large ? "8" : "6",
+        ry: large ? "5" : "4",
+        fill: "rgba(255,255,255,0.48)",
+        transform: "rotate(-22 91 90)"
+      });
+      svg.appendChild(highlight);
+      return svg;
+    }
+
+    function createBouquet() {
+      flowers.forEach((flower, index) => {
+        const button = document.createElement("button");
+        button.className = "flower-button";
+        button.type = "button";
+        button.setAttribute("aria-label", `${flower.flowerName}, ${flower.title}: open message`);
+        button.style.setProperty("--x", `${flower.x}%`);
+        button.style.setProperty("--y", `${flower.y}%`);
+        button.style.setProperty("--s", flower.s);
+        button.style.setProperty("--tilt", `${(index % 7) * 5 - 14}deg`);
+        button.style.setProperty("--stem-tilt", `${(index % 5) * 4 - 8}deg`);
+        button.style.setProperty("--delay", `${index * -0.13}s`);
+        button.style.zIndex = String(Math.round(flower.y * 10));
+
+        const stem = document.createElement("span");
+        stem.className = "stem";
+        const leafLeft = document.createElement("span");
+        leafLeft.className = "leaf left";
+        const leafRight = document.createElement("span");
+        leafRight.className = "leaf right";
+        const head = document.createElement("span");
+        head.className = "flower-head";
+        head.appendChild(makeFlowerSvg(flower));
+
+        button.append(stem, leafLeft, leafRight, head);
+        button.addEventListener("click", () => openFlower(flower, button));
+        bouquet.appendChild(button);
+      });
+    }
+
+    function openFlower(flower, button) {
+      lastFlowerButton = button;
+      noteTitle.textContent = `${flower.flowerName} - ${flower.title}`;
+      noteText.textContent = flower.message;
+      bigFlower.replaceChildren(...Array.from(makeFlowerSvg(flower, true).childNodes));
+      detailView.classList.add("is-open");
+      detailView.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      backButton.focus();
+    }
+
+    function closeFlower() {
+      detailView.classList.remove("is-open");
+      detailView.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFlowerButton) lastFlowerButton.focus();
+    }
+
+    backButton.addEventListener("click", closeFlower);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && detailView.classList.contains("is-open")) {
+        closeFlower();
+      }
+    });
+
+    createBouquet();
+  </script>
+</body>
+</html>
+
